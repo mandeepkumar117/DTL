@@ -1,0 +1,81 @@
+<h1>Hello, this is my data</h1><br>
+{{ data }}
+<br>
+<br>
+<br>
+
+{% for i in data %}
+    {{ i }}
+    <br>
+    <br>
+{% endfor %}
+
+<br><br><br>
+
+{% for i in data %}
+    Name: {{ i.stu_name }}<br>
+    Email: {{ i.stu_email }}<br>
+    Contact: {{ i.stu_contact }}<br>
+    City: {{ i.stu_city }}<br>
+    <br>
+{% endfor %}
+<br><br>
+
+<table border="2">
+    <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Contact</th>
+        <th>City</th>
+        <th>Edit</th>
+        <th>Delete</th>
+    </tr>
+
+    {% for i in data %}
+        <tr>
+            <td>{{ i.stu_name }}</td>
+            <td>{{ i.stu_email }}</td>
+            <td>{{ i.stu_contact }}</td>
+            <td>{{ i.stu_city }}</td>
+            <td><a href="">Edit</a></td>
+            <td><a href="">Delete</a></td>
+        </tr>
+   
+</table>
+    {% endfor %}
+    <br><br><br>
+    {% with name="rahul" %}
+    {{name}}
+    {% endwith %}
+    
+     <br>
+     <br>
+     <br>
+    {% with value="mandeep" %}
+    {{value| add:"2"}}
+
+    {% endwith %}
+    <br><br>
+    {% with value="kumar" %}
+    {{value|capfirst}}
+    {% endwith %}
+     <br><br>
+     {% with value="mandeep" %}
+     {{value|center:"10"}}
+     {% endwith %}
+      <br><br>
+      {% with value="rahul" %}
+      {{value|ljust:"30"}}
+      {% endwith %}
+       <br><br>
+       {% with value="pankaj" %}
+       {{value|slice:"::-1"}}
+       {% endwith %}
+        <br><br>
+        {% with value=""%}
+          welcome {{value|default:"mandeep"}}
+        {% endwith %}
+        <br><br>
+       {% comment %} {% with value="atharv" %} 
+       {{value|just:"10"}}
+       {% endwith %}     {% endcomment %}
